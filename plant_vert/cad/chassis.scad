@@ -90,10 +90,9 @@ module plant_chassis() {
             }
         }
 
-        // 2b. Clean Bottom-Floor Motor Wire Channel (Z = 3..8.5 mm, below all motor bolts!)
-        // Open-top trench along inner floor back into electronics bay -> ZERO overhangs!
-        translate([-wep_slot_w / 2 - 4.5, elec_y1 - 1.0, wall_bottom])
-            cube([4.6, (wep_axle_y - 10.0) - elec_y1, 5.5]);
+        // 2b. Clean Bottom-Floor Motor Wire Channel (Z = 3..8.5 mm, clears rear-left tension bolt at X = -19.75!)
+        translate([-wep_slot_w / 2 - 1.8, elec_y1 - 1.0, wall_bottom])
+            cube([3.2, (wep_axle_y - 10.0) - elec_y1, 5.5]);
 
         // 2c. Right Upright: 685ZZ Support Bearing Seat (5x11x5 mm) for double-supported weapon
         translate([wep_slot_w / 2 - eps, wep_axle_y, wep_axle_z])
@@ -111,8 +110,8 @@ module plant_chassis() {
             }
         }
 
-        // 2e. SPARC 4 mm Weapon Lock Pin Hole across both uprights
-        translate([0, chassis_l - 5.5, wep_tower_h - 5.5])
+        // 2e. SPARC 4 mm Weapon Lock Pin Hole across both uprights (clears front tension bolts at Y = chassis_l - 4.5!)
+        translate([0, chassis_l - 10.5, wep_tower_h - 4.5])
             rotate([0, 90, 0])
                 cylinder(h = wep_slot_w + 2 * wall_upright + 4.0, d = 4.2, center = true);
 
@@ -123,14 +122,22 @@ module plant_chassis() {
             translate([fx - (fork_w + 1.0) / 2, fork_pivot_y - 9.0, -eps])
                 cube([fork_w + 1.0, chassis_l - (fork_pivot_y - 9.0) + 1.0, chassis_body_h + 2 * eps]);
 
-            // Accessible M3 hinge bore: outer chassis wall -> across fork -> pilot into weapon upright
+            // Outer M3 clearance bore: outer chassis wall -> inner edge of fork slot (X = +/-24.5)
             outer_x = sx * (chassis_w / 2 + 1.0);
-            inner_x = sx * (wep_slot_w / 2 + 2.0);
+            slot_inner_x = sx * (abs(fork_mount_xs[1]) - (fork_w + 1.0) / 2);
             hull() {
                 translate([outer_x, fork_pivot_y, fork_pivot_z])
                     rotate([0, 90, 0]) cylinder(h = 0.2, d = m3_clear_d, center = true);
-                translate([inner_x, fork_pivot_y, fork_pivot_z])
+                translate([slot_inner_x, fork_pivot_y, fork_pivot_z])
                     rotate([0, 90, 0]) cylinder(h = 0.2, d = m3_clear_d, center = true);
+            }
+            // Inner M3 self-tapping pilot bore inside weapon upright (threads M3x25 solidly!)
+            pilot_end_x = sx * (wep_slot_w / 2 + 1.5);
+            hull() {
+                translate([slot_inner_x, fork_pivot_y, fork_pivot_z])
+                    rotate([0, 90, 0]) cylinder(h = 0.2, d = m3_pilot_d, center = true);
+                translate([pilot_end_x, fork_pivot_y, fork_pivot_z])
+                    rotate([0, 90, 0]) cylinder(h = 0.2, d = m3_pilot_d, center = true);
             }
             // Outer M3 socket-head counterbore pocket (flush exterior per SPARC rules)
             csk_start = sx * (chassis_w / 2 - 12.0);

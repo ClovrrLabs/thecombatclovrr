@@ -3,13 +3,13 @@
   "pla_density_g_cm3": 1.24,
   "parts": {
     "chassis": {
-      "triangles": 9428,
+      "triangles": 9122,
       "watertight": true,
       "unmatched_edges": 0,
       "non_manifold_edges": 0,
-      "volume_cm3": 205.535,
+      "volume_cm3": 205.859,
       "infill_factor": 0.78,
-      "est_printed_mass_g": 198.79,
+      "est_printed_mass_g": 199.11,
       "bbox_mm": [
         107.2,
         144.0,
@@ -17,13 +17,13 @@
       ]
     },
     "weapon_disc": {
-      "triangles": 1276,
+      "triangles": 1278,
       "watertight": true,
       "unmatched_edges": 0,
       "non_manifold_edges": 0,
-      "volume_cm3": 17.043,
+      "volume_cm3": 17.53,
       "infill_factor": 1.0,
-      "est_printed_mass_g": 21.13,
+      "est_printed_mass_g": 21.74,
       "bbox_mm": [
         46.5,
         47.0,
@@ -45,13 +45,13 @@
       ]
     },
     "top_plate": {
-      "triangles": 2710,
+      "triangles": 2708,
       "watertight": true,
       "unmatched_edges": 0,
       "non_manifold_edges": 0,
-      "volume_cm3": 32.181,
+      "volume_cm3": 32.321,
       "infill_factor": 0.78,
-      "est_printed_mass_g": 31.13,
+      "est_printed_mass_g": 31.26,
       "bbox_mm": [
         107.2,
         98.2,

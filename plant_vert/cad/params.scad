@@ -22,7 +22,7 @@ wep_disc_t = 12.0;        // 12 mm thick disc (full M5 locknut engagement on 13 
 wep_disc_clear_rad = 3.5; // Radial clearance in weapon slot
 wep_disc_clear_right = 2.0; // Clearance to right upright / 685ZZ support bearing
 bearing_685_od = 11.0;    // 685ZZ support bearing (5x11x5 mm) in right upright
-bearing_685_t = 4.0;
+bearing_685_t = 5.0;      // Real 685ZZ width (5.0 mm)
 
 // -----------------------------------------------------------------------------
 // 2. Drive Motors (x2): 12V 600-1000 RPM N20 (or 16 mm brushed via params)
@@ -133,8 +133,8 @@ lid_screw_pts = [
     [ (center_bay_w / 2 + 2.0), wall_rear + 3.0],       // Rear-right cheek (outside LiPo bay)
     [-(center_bay_w / 2 - 3.5), elec_y0 + elec_bay_l/2],// Mid-left solid cheek wall
     [ (center_bay_w / 2 - 3.5), elec_y0 + elec_bay_l/2],// Mid-right solid cheek wall
-    [-(center_bay_w / 2 - 4.5), motor_y1 + wall_wep_bulkhead/2], // Front-left solid bulkhead
-    [ (center_bay_w / 2 - 4.5), motor_y1 + wall_wep_bulkhead/2]  // Front-right solid bulkhead
+    [-(center_bay_w / 2 - 4.5), motor_y1 + 2.7], // Front-left solid bulkhead (clears lid edge)
+    [ (center_bay_w / 2 - 4.5), motor_y1 + 2.7]  // Front-right solid bulkhead (clears lid edge)
 ];
 
 // Articulating Hinged Front Fork Mounts (flanking the weapon uprights)

@@ -48,9 +48,9 @@ module plant_top_plate_installed() {
                 cube([wheel_well_w, wheel_well_l, wall_top + 17.0]);
         }
 
-        // Captive Vertical XT30 Safety Link Access Slot (tool-free top access!)
-        translate([xt30_cx - (xt30_w + 3.0) / 2, xt30_cy - (xt30_h + 3.0) / 2, -eps])
-            cube([xt30_w + 3.0, xt30_h + 3.0, wall_top + 2 * eps]);
+        // Captive Vertical XT30 Safety Link Access Slot (tight pass-through captures flanged/epoxied XT30-F below)
+        translate([xt30_cx - (xt30_w + 0.6) / 2, xt30_cy - (xt30_h + 0.6) / 2, -eps])
+            cube([xt30_w + 0.6, xt30_h + 0.6, wall_top + 2 * eps]);
 
         // 6x Countersunk M3 fastener holes (aligned to solid chassis bosses)
         for (pt = lid_screw_pts) {

@@ -32,11 +32,11 @@ module vertical_spinner_disc() {
             cylinder(h = wep_disc_t, d = 22.0);
         }
 
-        // 3. Analytically tuned static counterbalance pockets (balances COM within < 0.10 mm!)
-        translate([-10.2, -13.0, -eps])
-            cylinder(h = wep_disc_t + 2 * eps, d = 11.4);
-        translate([0.8, -15.8, -eps])
-            cylinder(h = wep_disc_t + 2 * eps, d = 11.4);
+        // 3. Analytically tuned static counterbalance pockets (1.7 mm solid bridge, zero knife-edge!)
+        translate([-10.4, -12.8, -eps])
+            cylinder(h = wep_disc_t + 2 * eps, d = 10.2);
+        translate([1.2, -15.6, -eps])
+            cylinder(h = wep_disc_t + 2 * eps, d = 10.2);
 
         // 4. Center M5 prop-shaft through bore
         translate([0, 0, -eps])
