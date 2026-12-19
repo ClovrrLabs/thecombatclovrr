@@ -1,0 +1,9 @@
+item,category,part_spec,qty,unit_cost_usd,total_cost_usd,unit_mass_g,total_mass_g,on_bot,notes,source_hint
+FlySky FS-i4X Transmitter,Radio,4-Channel 2.4GHz AFHDS 2A Transmitter (Mode 2),1,36.00,36.00,0.0,0.0,no,Not on robot; counts toward $100 hardware budget (4x AA batteries excluded),Amazon / AliExpress / HobbyKing
+Malenki Nano,Electronics,AIO Dual Brushed ESC + AFHDS 2A Receiver (~19x16x5mm),1,31.00,31.00,2.5,2.5,yes,Includes onboard status/power LED visible through top plate window,Turnabot / FingerTech / Bristol Bot Builders
+N20 Micro Metal Gearmotor,Drive,6V 600-1000 RPM N20 (10x12mm gearbox; 3mm D-shaft),2,6.50,13.00,10.0,20.0,yes,Mechanically clamped by chassis zip-tie slots + top plate ribs,AliExpress / Amazon / Pololu / Repeat Robotics
+2S 300mAh LiPo Battery,Power,7.4V 2S 300mAh 30C-45C LiPo w/ JST-RCY + JST-XH (~45x18x12mm),1,8.00,8.00,19.0,19.0,yes,Fully enclosed in rear padded LiPo bay away from front impact zone,Amazon / HobbyKing / GNB / Tattu
+O-Ring Tires,Wheels,Metric 20mm ID x 3.0mm CS (26mm OD) Nitrile/Silicone O-Rings (2 per wheel + spares),4,0.60,2.40,1.1,4.4,yes,Seats into dual grooves on 3D-printed hubs (use 25mm ID x 3.5mm CS for PlAnt),McMaster-Carr / Amazon / Hardware Store
+Power Switch / Safety Link,Safety,Micro Slide Switch (SS-12D00 / 3A+) or JST-RCY Removable Link,1,2.00,2.00,2.0,2.0,yes,Recessed in rear-right sponson; operable without tools per SPARC rules,Amazon / DigiKey / FingerTech
+M2 Fastener Assortment,Hardware,M2x8mm Countersunk (6x lid) + M2x12mm Countersunk (3x wedge) + 3x M2 Hex Nuts,1,3.00,3.00,3.6,3.6,yes,Self-tapping into PLA+ lid bosses; captive hex nut traps for wedge swaps,Amazon / McMaster-Carr
+Wiring + EVA Foam + Zip Ties,Misc,22AWG silicone wire + heat shrink + 2mm EVA battery foam + 2x mini zip ties,1,1.50,1.50,4.5,4.5,yes,Battery shock padding + secondary N20 motor retention zip ties,Amazon / Local Hardware

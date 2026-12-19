@@ -1,0 +1,11 @@
+item,category,part_spec,qty,unit_cost_usd,total_cost_usd,unit_mass_g,total_mass_g,on_bot,notes,source_hint
+2205 2300KV Brushless Motor,Weapon,Standard FPV 2205 Outrunner (16x19mm M3 mount + M5 prop shaft),1,11.00,11.00,29.0,29.0,yes,Direct-drive vertical spinner motor (zero belts/pulleys needed),Amazon / RaceDayQuads / Pyrodrone / AliExpress
+20A-30A BLHeli_S Brushless ESC,Weapon,2S-4S Micro Brushless ESC (plugs into Rx Ch3),1,11.00,11.00,6.5,6.5,yes,Drives 2205 vertical spinner motor on 3S LiPo,Amazon / RaceDayQuads / AliExpress
+Repeat Budget Ant Brushed DESC,Drive ESC,Dual Brushed ESC w/ Built-in Mixer & 5V BEC (2S-3S),1,15.00,15.00,9.0,9.0,yes,Powers both drive motors + supplies 5V BEC to FS2A receiver,Repeat Robotics / Palm Beach Bots
+FlySky FS2A 4CH Receiver,Radio,4-Channel AFHDS 2A Micro PWM Receiver,1,11.00,11.00,1.5,1.5,yes,Pairs with FlySky FS-i4X / FS-i6 / RadioMaster 4-in-1 (Tx excluded as reusable tool),Amazon / AliExpress
+N20 Micro Metal Gearmotors,Drive,12V 600-1000 RPM N20 Gearmotors (10x12mm gearbox; 3mm D-shaft),2,7.00,14.00,10.0,20.0,yes,12V rated for 3S LiPo; clamped mechanically by chassis + top plate,Pololu / Repeat Robotics / Amazon
+3S 450mAh 45C-75C LiPo Battery,Power,11.1V 3S 450mAh LiPo w/ XT30 (~55x30x18mm),1,10.00,10.00,42.0,42.0,yes,Isolated in rear EVA-foam-padded battery bay away from weapon,Amazon / GNB / Tattu / Palm Beach Bots
+XT30 Removable Safety Link,Safety,1x XT30 Male + 1x XT30 Female Looped Link (30A+ continuous),1,3.00,3.00,5.0,5.0,yes,Recessed in rear-right sponson; tool-free SPARC safety disconnect,Amazon / RaceDayQuads
+O-Ring Tires (38mm OD),Wheels,Metric 31mm ID x 3.5mm CS Nitrile/Silicone O-Rings (2 per wheel),4,1.00,4.00,2.5,10.0,yes,Seats into dual grooves on 3D-printed hubs (invertible 38mm OD),McMaster-Carr / Amazon / Hardware Store
+M3 Fasteners & Locknuts,Hardware,M3x10 CSK (6x lid) + M3x8 (4x motor) + M3x25 (2x fork pivots) + M5 locknut,1,5.00,5.00,12.0,12.0,yes,Countersunk exterior screws per SPARC PlAnt rules,Amazon / McMaster-Carr
+Wire + Heat Shrink + EVA Foam,Misc,16AWG power + 22AWG motor wire + 2mm EVA foam + 2x zip ties,1,3.00,3.00,10.0,10.0,yes,Battery shock padding + secondary motor retention zip ties,Amazon / Local Hardware
