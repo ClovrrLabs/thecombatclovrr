@@ -1,9 +1,6 @@
 // =============================================================================
-// PlAnt-Vert 100 — Full Assembled 3D Preview (Printed Parts + Hardware Mockups)
+// PlAnt-Vert 100 v2 — Honest Full Assembled 3D Preview (Real Hardware Dimensions)
 // =============================================================================
-// Note: Motor/shaft/bolt mockups are for visual verification ONLY; production
-// printable STLs are built separately via scripts/build_stls.sh.
-
 include <params.scad>
 use <chassis.scad>
 use <weapon_disc.scad>
@@ -11,55 +8,57 @@ use <forks.scad>
 use <top_plate.scad>
 use <wheels.scad>
 
-floor_lift = wheel_od / 2 - axle_z; // 19 - 14 = 5.0 mm (wheels & forks sit at Z = 0)
+floor_lift = -z_floor; // +5.0 mm so 38 mm wheels & fork tips sit flush at Z = 0
 
 module mockup_n20_motor(side) {
-    // N20 10x12x26 mm gearmotor body + protruding 3 mm D-shaft into wheel hub
-    translate([side * (center_bay_w / 2 - drv_len / 2), axle_y, axle_z])
+    // Real 10x12x26 mm N20 seated inside the 2.6 mm inner motor bulkhead
+    motor_cx = side * (center_bay_w / 2 - wall_motor_bulkhead - drv_len / 2);
+    translate([motor_cx, axle_y, axle_z])
         cube([drv_len, drv_w, drv_h], center = true);
-    // 3 mm shaft extending out through inner wall into wheel center
-    shaft_len = wheel_well_w + 4.0;
-    translate([side * (center_bay_w / 2 + wheel_well_w / 2 - 2.0), axle_y, axle_z])
+    // Real 10.0 mm N20 D-shaft extending through 2.6 mm bulkhead into wheel hub!
+    shaft_start = side * (center_bay_w / 2 - wall_motor_bulkhead);
+    translate([shaft_start + side * (drv_shaft_len / 2), axle_y, axle_z])
         rotate([0, 90, 0])
-            cylinder(h = shaft_len, d = drv_shaft_d, center = true);
+            cylinder(h = drv_shaft_len, d = drv_shaft_d, center = true);
 }
 
 module mockup_2205_weapon_motor() {
-    // 2205 brushless outrunner mounted on left upright + M5 shaft through spinner disc
+    // 2205 outrunner mounted on left upright + real 13 mm M5 shaft into 685ZZ bearing
     translate([-wep_slot_w / 2, wep_axle_y, wep_axle_z])
         rotate([0, 90, 0]) {
             cylinder(h = wep_motor_h, d = wep_motor_od);
-            // M5 prop shaft extending through the vertical spinner disc
-            cylinder(h = wep_motor_h + wep_disc_clear_side + wep_disc_t + 2.0, d = wep_shaft_d);
+            cylinder(h = wep_motor_h + wep_disc_t + wep_disc_clear_right + bearing_685_t, d = wep_shaft_d);
         }
+    // 685ZZ support bearing seated in right upright
+    translate([wep_slot_w / 2, wep_axle_y, wep_axle_z])
+        rotate([0, 90, 0])
+            cylinder(h = bearing_685_t, d = bearing_685_od);
 }
 
 translate([0, 0, floor_lift]) {
-    // 1. Printed Chassis
     plant_chassis();
 
-    // 2. Printed Top Armor Plate
     translate([0, 0, chassis_body_h])
         plant_top_plate_installed();
 
-    // 3. Printed Vertical Spinner Disc
-    disc_x = -wep_slot_w / 2 + wep_motor_h + wep_disc_clear_side;
+    // Flush-mounted vertical spinner disc directly against 2205 bell (0.0 mm air gap!)
+    disc_x = -wep_slot_w / 2 + wep_motor_h;
     translate([disc_x, wep_axle_y, wep_axle_z])
         rotate([0, 90, 0])
             vertical_spinner_disc();
 
-    // 4. Printed Hinged Front Forks + M3 Hinge Bolts
-    for (fx = fork_mount_xs) {
+    // Articulating hinged front forks + accessible M3 hinge bolts
+    for (sx = [-1, 1]) {
+        fx = sx * abs(fork_mount_xs[1]);
         translate([fx - fork_w / 2, fork_pivot_y, fork_pivot_z])
             rotate([90, 0, 90])
                 single_fork();
-        // M3 hinge bolt connecting fork to chassis ears
-        translate([fx, fork_pivot_y, fork_pivot_z])
+        translate([sx * (chassis_w / 2 - 14.0), fork_pivot_y, fork_pivot_z])
             rotate([0, 90, 0])
-                cylinder(h = fork_w + 10.0, d = m3_d, center = true);
+                cylinder(h = 24.0, d = m3_d, center = true);
     }
 
-    // 5. Printed 38 mm Drive Wheels (independent left & right)
+    // 38 mm drive wheels centered in wheel wells
     for (sx = [-1, 1]) {
         wx = sx * (center_bay_w / 2 + wheel_well_w / 2);
         translate([wx - wheel_w / 2, axle_y, axle_z])
@@ -67,7 +66,6 @@ translate([0, 0, floor_lift]) {
                 single_wheel();
     }
 
-    // 6. Off-the-Shelf Hardware Mockups (2x N20 motors/shafts + 2205 weapon motor)
     mockup_n20_motor(-1);
     mockup_n20_motor( 1);
     mockup_2205_weapon_motor();

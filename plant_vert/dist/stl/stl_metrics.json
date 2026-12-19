@@ -3,73 +3,73 @@
   "pla_density_g_cm3": 1.24,
   "parts": {
     "chassis": {
-      "triangles": 3856,
+      "triangles": 9428,
       "watertight": true,
       "unmatched_edges": 0,
       "non_manifold_edges": 0,
-      "volume_cm3": 168.439,
+      "volume_cm3": 205.535,
       "infill_factor": 0.78,
-      "est_printed_mass_g": 162.91,
+      "est_printed_mass_g": 198.79,
       "bbox_mm": [
-        109.1,
-        139.4,
-        34.0
+        107.2,
+        144.0,
+        48.5
       ]
     },
     "weapon_disc": {
-      "triangles": 2332,
+      "triangles": 1276,
       "watertight": true,
       "unmatched_edges": 0,
       "non_manifold_edges": 0,
-      "volume_cm3": 24.349,
+      "volume_cm3": 17.043,
       "infill_factor": 1.0,
-      "est_printed_mass_g": 30.19,
+      "est_printed_mass_g": 21.13,
       "bbox_mm": [
         46.5,
         47.0,
-        16.0
+        12.0
       ]
     },
     "forks": {
-      "triangles": 896,
+      "triangles": 1244,
       "watertight": true,
       "unmatched_edges": 0,
       "non_manifold_edges": 0,
-      "volume_cm3": 8.438,
+      "volume_cm3": 5.794,
       "infill_factor": 1.0,
-      "est_printed_mass_g": 10.46,
+      "est_printed_mass_g": 7.19,
       "bbox_mm": [
-        52.5,
-        43.5,
+        38.5,
+        48.5,
         10.0
       ]
     },
     "top_plate": {
-      "triangles": 2700,
+      "triangles": 2710,
       "watertight": true,
       "unmatched_edges": 0,
       "non_manifold_edges": 0,
-      "volume_cm3": 31.065,
+      "volume_cm3": 32.181,
       "infill_factor": 0.78,
-      "est_printed_mass_g": 30.05,
+      "est_printed_mass_g": 31.13,
       "bbox_mm": [
-        109.1,
-        103.9,
-        8.8
+        107.2,
+        98.2,
+        11.8
       ]
     },
     "wheels": {
-      "triangles": 16472,
+      "triangles": 4032,
       "watertight": true,
       "unmatched_edges": 0,
       "non_manifold_edges": 0,
-      "volume_cm3": 16.49,
+      "volume_cm3": 15.316,
       "infill_factor": 1.0,
-      "est_printed_mass_g": 20.45,
+      "est_printed_mass_g": 18.99,
       "bbox_mm": [
         75.7,
         34.9,
-        12.0
+        10.0
       ]
     }
   }
